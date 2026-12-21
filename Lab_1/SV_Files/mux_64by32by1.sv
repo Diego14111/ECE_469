@@ -31,8 +31,3 @@ module mux_64by32by1_testbench;
 		end
 	end
 endmodule 
-//Working
-//vlog mux_64by32by1.sv
-//vsim work.mux_64by32by1_testbench
-//add wave *
-//run -all

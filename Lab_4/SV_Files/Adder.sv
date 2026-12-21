@@ -13,7 +13,6 @@ module Adder (out, Cout, A, B, Cin);
 	or #0.05 Adder_6 (out, op4, op2);
 	
 	//boolean equation for Cout
-	
 	or #0.05 Adder_8 (op6, B, Cin);
 	and #0.05 Adder_9 (op7, op6, A);
 	and #0.05 Adder_10 (op8, B, Cin);
