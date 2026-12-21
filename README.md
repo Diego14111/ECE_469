@@ -16,4 +16,4 @@ Sorry if my repository looks like a mess. I will release separate releases for e
 
 This is strictly for my use case and entertainment; please don't use this code or copy this work for your classes, as you should be learning as I did on your own. I don't mind if you use this code to learn yourself and to improve your own coding skills. I really don't want to make this repository private, but I will if it gets abused.
 
-Also keep in mind I'm still making changes to this code so every lab except lab 5 will be affected at some point and also it how it currently looks in GitHub might all get redone just depends on what looks better or how lazy I am (might not change the layout at all)
+Also keep in mind I'm still making changes to this code so every lab except lab 5 will be affected at some point and also in how it currently looks in GitHub might all get redone just depends on what looks better or how lazy I am (might not change the layout at all)
