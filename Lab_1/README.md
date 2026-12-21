@@ -11,12 +11,21 @@ In this lab, we will focus on the 64-bit registers; a register is just a 64-bit 
 Each Register actually has a purpose which I will list below (this is pretty cool)
 
 X0 - X7 Function Arguments/Results
+
 X8 Result, if a pointer
+
 X9 - X15 Volotile Temporaries
+
 X16 - X17 Linker scratch registers
+
 X18 Platform register
+
 X19 - X27 Temporaries (saved across calls)
+
 X28 STack Pointer
+
 X29 Frame Pointer
+
 X30 Return Adress
+
 X31 Always 0
