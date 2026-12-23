@@ -1,0 +1,82 @@
+m255
+K4
+z2
+13
+!s112 1.1
+!i10d 8192
+!i10e 25
+!i10f 100
+cModel Technology
+Z0 dZ:/UW/ECE 469/ECE 469 Lab/Muxes
+vmux_2by1
+Z1 DXx6 sv_std 3 std 0 22 AD7iAPLo6nTIKk<N0eo=D3
+Z2 DXx4 work 16 mux_2by1_sv_unit 0 22 @TkC4_HH5jW<NY0[SH;]90
+Z3 VDg1SIo80bB@j0V0VzS_@n1
+r1
+!s85 0
+31
+!i10b 1
+!s100 GEaH4>3M>eVIYenQ8nU@U0
+IBg=o_d^z<2UI^XamP?k200
+Z4 !s105 mux_2by1_sv_unit
+S1
+R0
+Z5 w1797887543
+Z6 8./mux_2by1.sv
+Z7 F./mux_2by1.sv
+L0 3
+Z8 OV;L;10.5b;63
+Z9 !s108 1797977717.000000
+Z10 !s107 mux_construct.svh|./mux_2by1.sv|
+Z11 !s90 -reportprogress|300|-sv|./mux_2by1.sv|
+!i113 1
+o-sv
+Z12 tCvgOpt 0
+Xmux_2by1_sv_unit
+R1
+V@TkC4_HH5jW<NY0[SH;]90
+r1
+!s85 0
+31
+!i10b 1
+!s100 zgEZ@>BG5^[YUSG6:1_1J2
+I@TkC4_HH5jW<NY0[SH;]90
+!i103 1
+S1
+R0
+R5
+R6
+R7
+Fmux_construct.svh
+L0 1
+R8
+R9
+R10
+R11
+!i113 1
+o-sv
+R12
+vmux_2by1_testbench
+R1
+R2
+R3
+r1
+!s85 0
+31
+!i10b 1
+!s100 0P^nR:kVIodjF`RAZJR9V2
+IOF8V5Zno?G1F4KD1>PbD?3
+R4
+S1
+R0
+R5
+R6
+R7
+L0 24
+R8
+R9
+R10
+R11
+!i113 1
+o-sv
+R12
