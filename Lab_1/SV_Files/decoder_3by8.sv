@@ -9,7 +9,7 @@ module decoder_3by8 (Register, Write_Register, RegWrite);
 	not #50 nc (nC, Write_Register[2]);
 	not #50 nd (nD, Write_Register[1]);
 	not #50 ne (nE, Write_Register[0]);
-	
+
 	and #50 r0 (R0, nC, nD, nE, RegWrite);
 	and #50 r1 (R1, nC, nD, Write_Register[0], RegWrite);
 	and #50 r2 (R2, nC, Write_Register[1], nE, RegWrite);

@@ -1,46 +1,35 @@
 `timescale 1ns/10ps
-module decoder_5by32 (Register, Write_Register, RegWrite);
-	output logic [31:0] Register;
-	input logic [4:0] Write_Register;
-	input logic RegWrite;
-	logic nA, nB;
-	logic d1,d2,d3,d4;
-	
-	not #50 na (nA, Write_Register[4]);
-	not #50 nb (nB, Write_Register[3]);
-	
-	and #50 D1 (d1, nA, nB, RegWrite);
-	and #50 D2 (d2, nA, Write_Register[3], RegWrite);
-	and #50 D3 (d3, Write_Register[4], nB, RegWrite);
-	and #50 D4 (d4, Write_Register[4], Write_Register[3], RegWrite);
-	
-	decoder_3by8 V1 (Register [7:0],Write_Register [2:0], d1);
-	decoder_3by8 V2 (Register [15:8],Write_Register [2:0], d2);
-	decoder_3by8 V3 (Register [23:16],Write_Register [2:0], d3);
-	decoder_3by8 V4 (Register [31:24],Write_Register [2:0], d4);
-	
+module decoder_5by32 (Out, Sel, Enable);
+    output logic [31:0] Out;
+    input logic [4:0] Sel;
+    input logic Enable;
+    logic NSel, Enable1, Enable2;
+
+    not #0.05 NotSel (NSel, Sel[4]);
+
+    and #0.05 e (Enable1, NSel, Enable);
+    and #0.05 e1 (Enable2, Sel[4], Enable);
+
+    decoder_4by16 D1 (Out[15:0], Sel[3:0], Enable1);
+    decoder_4by16 D2 (Out[31:16], Sel[3:0], Enable2);
+
 endmodule
 
 module decoder_5by32_testbench;
-	logic [31:0] Register;
-	logic [4:0] Write_Register;
-	logic RegWrite;
-	
-	decoder_5by32 dut (.RegWrite, .Write_Register, .Register);
-	
-	integer i;
+    logic [31:0] Out;
+    logic [4:0] Sel;
+    logic Enable;
+
+    decoder_5by32 dut (Out, Sel, Enable);   
+
+    initial begin
+    integer i;
 	integer k;
-	initial begin
-		for(k=0; k<2; k++) begin
-			for (i=0; i<32; i++) begin
-				RegWrite = k;
-				Write_Register = i;
-				#1000;
-			end
-		end
-	end
-endmodule 
-//vsim work.decoder_5by32_testbench
-//add wave *
-//run -all
-//Working
+	    for(k=0; k<2; k++) begin
+		    for (i=0; i<32; i++) begin
+                Sel = i; #1;
+                Enable = k; #1;
+		    end
+	    end
+    end
+endmodule
