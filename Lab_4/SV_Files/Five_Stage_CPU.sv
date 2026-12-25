@@ -1,7 +1,7 @@
 `timescale 1ns/10ps
 `include "Flip_Flop_Structs.svh"
 `include "Five_Stage_CPU_Struct.svh"
-module Five_Stage_CPU(clk, reset);
+module Five_Stage_CPU (clk, reset);
 	input logic reset, clk;
     IF_Stage_Struct IF_Current;
     IF_Stage_Struct IF_Saved;

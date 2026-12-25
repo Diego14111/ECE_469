@@ -1,13 +1,17 @@
 `timescale 1ns/10ps
 module Shifter #(parameter WIDTH = 9, parameter SHIFT = 2) (Shifted, bits);
-	output logic [WIDTH - 1:0] Shifted;
+	output logic [WIDTH + SHIFT - 1:0] Shifted;
 	input logic [WIDTH - 1:0] bits;
+	logic [WIDTH+SHIFT-1:0] Preserved_Bits;
+
+	//preserver the bits that got shifter away
+	Sign_or_Zero_Extender #(WIDTH, SHIFT + WIDTH) save (Preserved_Bits, bits, 1'b0);
 
 	// uses generate to shift the bits by 2
 	genvar i;
 	generate
-		for(i = WIDTH - 1; i > SHIFT - 1 ; i--) begin : Shifter
-			assign Shifted[i] = bits[i - SHIFT]; //moves the bit i - 2 to i aka shifts it by 2
+		for(i = WIDTH + SHIFT - 1; i > SHIFT - 1 ; i--) begin : Shifter
+			assign Shifted[i] = Preserved_Bits[i - SHIFT]; //moves the bit i - 2 to i aka shifts it by 2
 		end
 	endgenerate
 	
@@ -22,7 +26,7 @@ endmodule
 module Shifter_testbench;
 	parameter WIDTH = 8;
 	parameter SHIFT = 2;
-	logic [WIDTH - 1:0] Shifted;
+	logic [WIDTH + SHIFT - 1:0] Shifted;
 	logic [WIDTH - 1:0] bits;
 
 	Shifter #(.WIDTH(WIDTH), .SHIFT(SHIFT)) dut (Shifted, bits);
